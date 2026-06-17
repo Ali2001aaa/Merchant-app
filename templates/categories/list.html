@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-4">
+
+    <h1 class="text-2xl font-bold">
+        Kateqoriyalar
+    </h1>
+
+    <a href="{% url 'category_create' %}"
+       class="bg-green-500 text-white px-4 py-2 rounded">
+        + Yeni kateqoriya
+    </a>
+
+</div>
+
+<form method="get" class="mb-4">
+
+    <input type="text"
+           name="search"
+           placeholder="Axtarış..."
+           value="{{ request.GET.search }}"
+           class="border p-2 rounded w-64">
+
+</form>
+
+<div class="bg-white rounded shadow">
+
+    <table class="w-full">
+
+        <thead class="bg-gray-100">
+
+            <tr>
+                <th class="p-3 text-left">ID</th>
+                <th class="p-3 text-left">Ad</th>
+                <th class="p-3 text-left">Əlavə</th>
+                <th class="p-3 text-left">Əməliyyatlar</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for category in categories %}
+
+            <tr class="border-t">
+
+                <td class="p-3">{{ category.id }}</td>
+                <td class="p-3">{{ category.name }}</td>
+                <td class="p-3">{{ category.extra_info }}</td>
+
+                <td class="p-3 flex gap-2">
+
+                    <a href="{% url 'category_update' category.id %}"
+                       class="text-blue-600">
+                        Dəyiş
+                    </a>
+
+                    <a href="{% url 'category_delete' category.id %}"
+                       class="text-red-600">
+                        Sil
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="4" class="p-4 text-center text-gray-500">
+                    Məlumat yoxdur
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

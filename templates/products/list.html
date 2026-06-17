@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="flex justify-between items-center mb-4">
+
+    <h1 class="text-2xl font-bold">
+        Məhsullar
+    </h1>
+
+    <a href="{% url 'product_create' %}"
+       class="bg-green-500 text-white px-4 py-2 rounded">
+        + Yeni məhsul
+    </a>
+
+</div>
+
+<form method="get" class="mb-4">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Axtarış..."
+        value="{{ request.GET.search }}"
+        class="border p-2 rounded w-64"
+    >
+
+</form>
+
+<div class="bg-white rounded shadow overflow-auto">
+
+    <table class="w-full text-sm">
+
+        <thead class="bg-gray-100">
+
+            <tr>
+                <th class="p-3 text-left">ID</th>
+                <th class="p-3 text-left">Ad</th>
+                <th class="p-3 text-left">Kateqoriya</th>
+                <th class="p-3 text-left">Təchizatçı</th>
+                <th class="p-3 text-left">Stok</th>
+                <th class="p-3 text-left">Min stok</th>
+                <th class="p-3 text-left">Topdan</th>
+                <th class="p-3 text-left">Pərakəndə</th>
+                <th class="p-3 text-left">Barkod</th>
+                <th class="p-3 text-left">Əlavə</th>
+                <th class="p-3 text-left">Əməliyyatlar</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for product in products %}
+
+            <tr class="border-t">
+
+                <td class="p-3">{{ product.id }}</td>
+
+                <td class="p-3">{{ product.name }}</td>
+
+                <td class="p-3">{{ product.category.name }}</td>
+
+                <td class="p-3">{{ product.supplier.name }}</td>
+
+                <td class="p-3">{{ product.quantity }}</td>
+
+                <td class="p-3">{{ product.min_quantity }}</td>
+
+                <td class="p-3">{{ product.wholesale_price }}</td>
+
+                <td class="p-3">{{ product.retail_price }}</td>
+
+                <td class="p-3">{{ product.barcode }}</td>
+
+                <td class="p-3">{{ product.extra_info }}</td>
+
+                <td class="p-3 flex gap-2">
+
+                    <a href="{% url 'product_update' product.id %}"
+                       class="text-blue-600">
+                        Dəyiş
+                    </a>
+
+                    <a href="{% url 'product_delete' product.id %}"
+                       class="text-red-600">
+                        Sil
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="11" class="p-4 text-center text-gray-500">
+                    Məlumat yoxdur
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

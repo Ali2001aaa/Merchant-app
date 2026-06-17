@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="text-xl font-bold mb-4">
+    Silmək istəyirsiniz?
+</h1>
+
+<p class="mb-4">
+    {{ category.name }}
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <button class="bg-red-500 text-white px-4 py-2 rounded">
+        Sil
+    </button>
+
+    <a href="{% url 'category_list' %}" class="ml-2">
+        İmtina
+    </a>
+</form>
+
+{% endblock %}

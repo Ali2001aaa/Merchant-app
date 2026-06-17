@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mağaza</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<div class="flex min-h-screen">
+
+    <aside class="w-64 bg-white border-r p-4">
+        <h1 class="text-xl font-bold mb-6">
+            Mağaza
+        </h1>
+
+        <nav class="flex flex-col gap-2">
+
+            <a href="/" class="p-2 rounded hover:bg-gray-100">
+                Əsas səhifə
+            </a>
+
+            <a href="/products/" class="p-2 rounded hover:bg-gray-100">
+                Məhsullar
+            </a>
+
+            <a href="/products/categories/" class="p-2 rounded hover:bg-gray-100">
+                Kateqoriyalar
+            </a>
+
+            <a href="/suppliers/" class="p-2 rounded hover:bg-gray-100">
+                Təchizatçılar
+            </a>
+
+            <a href="/purchase-orders/" class="p-2 rounded hover:bg-gray-100">
+                Alış sifarişləri
+            </a>
+
+            <a href="/sale-orders/" class="p-2 rounded hover:bg-gray-100">
+                Satış sifarişləri
+            </a>
+
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-6">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</div>
+
+</body>
+</html>
